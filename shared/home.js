@@ -95,7 +95,7 @@
 
   var R = {};
   R.plain = function () {
-    return '<h1>日本學習</h1><p class="lede">為了去日本旅行時看得懂眼前的東西：歷史、地理、日文，之後還會加上其他主題。</p>' +
+    return '<h1>日本學習</h1><p class="lede">為了去日本旅行時看得懂眼前的東西：歷史、地理、日文、宗教、建築、飲食、鐵道、祭典、社會、城與城下町，共十個主題。</p>' +
       '<h2>主題</h2><ul class="toc">' + data.map(function (t) {
         return '<li><a href="' + t.id + '/index.html">' + t.name + '</a><span class="small">' + t.desc + '</span></li>'; }).join('') + '</ul>' +
       '<h2>睡前日本新聞</h2>' + newsList('news3') +

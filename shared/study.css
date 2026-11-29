@@ -233,3 +233,12 @@ html[data-skin="wa"] figure.photo img { border-radius: 0; }
 html[data-skin="wa"] figure.photo figcaption { color: var(--paper-ink); }
 html[data-skin="pixel"] figure.photo { padding: 6px 6px 4px; border: 3px solid var(--ink); border-radius: 0; box-shadow: 4px 4px 0 #000; background: var(--surface); }
 html[data-skin="pixel"] figure.photo img { border-radius: 0; }
+
+/* 手機上筆記按鈕只留圖示，少擋正文（簡潔外觀沒有圖示，保留文字） */
+@media (max-width: 700px) {
+  html:is([data-skin="route"], [data-skin="wa"], [data-skin="pixel"]) .notes-fab .ft { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  html[data-skin="route"] .notes-fab { width: 44px; }
+  html[data-skin="route"] .notes-fab .fp { width: 44px; }
+  html[data-skin="wa"] .notes-fab, html[data-skin="pixel"] .notes-fab { padding: 0 9px; }
+  html[data-skin="plain"] .notes-fab { padding: 0 12px; }
+}
