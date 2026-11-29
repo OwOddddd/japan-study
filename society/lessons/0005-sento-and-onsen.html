@@ -84,10 +84,10 @@
   <div class="exercise quiz" data-answer="a">
     <p class="q">為什麼在日本的浴池不能把毛巾泡進水裡？</p>
     <div class="options">
-      <button data-key="a">池水大家共用，毛巾擦過身體會弄髒池水</button>
-      <button data-key="b">毛巾吸水後太重，容易沉到池底找不到</button>
-      <button data-key="c">溫泉的礦物質會把毛巾染成奇怪的顏色</button>
-      <button data-key="d">法律規定毛巾只能在更衣室裡面使用</button>
+      <button data-key="a">池水大家共用，毛巾會弄髒池水</button>
+      <button data-key="b">毛巾吸水後太重，泡在池裡容易沉到池底找不到</button>
+      <button data-key="c">溫泉的礦物質會把白色毛巾染成奇怪的顏色</button>
+      <button data-key="d">法律規定毛巾只能在更衣室裡面使用，不得帶進浴場</button>
     </div>
     <div class="explain" hidden>入浴規矩幾乎都從「共用一池水」來：先洗身體、毛巾不入池、頭髮綁起來。</div>
   </div>
@@ -111,10 +111,10 @@
   <div class="exercise quiz" data-answer="c">
     <p class="q">關於刺青入浴，下列哪一句正確？</p>
     <div class="options">
-      <button data-key="a">《公眾浴場法》明文禁止有刺青的人進入浴場</button>
-      <button data-key="b">2016 年觀光廳規定所有設施都必須接受刺青</button>
-      <button data-key="c">拒絕與否由各設施自訂，觀光廳建議用貼紙等方式應對</button>
-      <button data-key="d">只有錢湯會拒絕刺青，溫泉旅館都一律可以入浴</button>
+      <button data-key="a">《公眾浴場法》明文禁止有刺青的人進入公共浴場</button>
+      <button data-key="b">2016 年觀光廳規定所有設施都必須一律接受刺青</button>
+      <button data-key="c">各設施自訂是否拒絕，觀光廳建議用貼紙應對</button>
+      <button data-key="d">只有錢湯會拒絕刺青，溫泉旅館一律可以入浴</button>
     </div>
     <div class="explain" hidden>法律沒有禁止，觀光廳的指引也沒有強制力。拒絕較多的是溫泉旅館、超級錢湯；一般錢湯多半不拒絕。</div>
   </div>
@@ -169,11 +169,11 @@ Quiz.mount(document.getElementById('quiz'), {
       explain: '湧出時 25°C 以上，或含規定物質之一達到一定量，就算溫泉。20°C 的井水要看成分，不一定。' },
     { id: 'l5-3', facet: 'l5', level: 2, type: 'choice',
       prompt: '在浴場不能穿泳衣，最接近的理由是？',
-      options: ['泳衣在外面穿過，被看成會把髒污帶進池水', '日本法律規定所有浴池一律裸身入浴', '泳衣的布料遇到溫泉的礦物質會壞掉', '穿泳衣會讓其他客人以為你是工作人員'],
+      options: ['泳衣在外面穿過，會把髒污帶進池水', '日本法律規定所有浴池一律裸身入浴，違者罰款', '泳衣的布料遇到溫泉的礦物質會壞掉', '穿泳衣會讓其他客人以為你是工作人員'],
       explain: '日本的浴池是洗乾淨的身體直接泡，大家共用同一池水。' },
     { id: 'l5-4', facet: 'l5', level: 2, type: 'choice',
       prompt: '法律沒有禁止刺青入浴，為什麼仍有過半的住宿設施拒絕有刺青的客人？',
-      options: ['設施想擋黑道，有刺青就拒絕最簡單，也怕家庭客抱怨', '《公眾浴場法》規定住宿設施必須拒絕有刺青的人', '刺青的墨水會污染共用的池水，影響其他客人', '溫泉的礦物質會讓刺青褪色，客人會來抱怨'],
+      options: ['設施想擋黑道，有刺青就拒絕最簡單', '《公眾浴場法》規定住宿設施必須拒絕有刺青的人', '刺青的墨水會污染共用的池水，影響其他客人', '溫泉的礦物質會讓刺青褪色，客人會來抱怨'],
       explain: '拒絕是各設施自己的規定。刺青長期和黑道連在一起，暴力團排除條例也要求業者不和黑道往來。2015 年觀光廳的調查中約 56% 拒絕（回收率 15%，只能看傾向）。' },
     { id: 'l5-5', facet: 'l5', level: 3, type: 'short',
       prompt: '很多浴場拒絕有刺青的人。請說出至少兩個原因，並說出一種現在常見的應對方式。',
@@ -186,7 +186,7 @@ Quiz.mount(document.getElementById('quiz'), {
       explain: '都市的便利商店店面小、倉庫小，所以多半沒有座位區；鄉下店面大，才有停車場和座位。' },
     { id: 'rv-2', facet: 'review', level: 2, type: 'choice',
       prompt: '（複習第 3 課）電視、冰箱為什麼不能丟到集積所？',
-      options: ['它們不歸市町村收，要依《家電回收法》付費交給店家', '它們太重，垃圾車載不動', '它們含有電池，焚化爐會爆炸', '集積所只收住戶自己拿得動的垃圾'],
+      options: ['不歸市町村收，要依《家電回收法》付費', '它們太重，垃圾車載不動，只好另外處理', '它們含有電池，焚化爐會爆炸', '集積所只收住戶自己拿得動的垃圾'],
       explain: '電視、冰箱、冷氣、洗衣機不歸市町村收，要依《家電回收法》付回收費交給店家。' },
   ],
 });

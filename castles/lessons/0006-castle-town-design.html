@@ -29,18 +29,18 @@
   <div class="exercise quiz" data-answer="b">
     <p class="q">（複習第 2 課）城門口的「虎口」，設計的目的是什麼？</p>
     <div class="options">
-      <button data-key="a">讓進出的人可以排隊通過</button>
-      <button data-key="b">讓敵人進門前先被擋住、轉彎，並暴露在兩側的攻擊下</button>
-      <button data-key="c">讓城門看起來更氣派</button>
+      <button data-key="a">讓進出的人可以排隊依序通過</button>
+      <button data-key="b">讓敵人先被擋住、轉彎，暴露在兩側攻擊下</button>
+      <button data-key="c">讓城門看起來更氣派、更有威嚴</button>
     </div>
     <div class="explain" hidden>虎口的辦法是控制敵人走的路。這一課把同樣的想法放大到整條街。</div>
   </div>
   <div class="exercise quiz" data-answer="c">
     <p class="q">（複習第 5 課）城拆掉以後，城跡常常變成公園、學校和官廳。這一課講的「城下町」比城更大，它被拆掉了嗎？</p>
     <div class="options">
-      <button data-key="a">廢城令也一起拆掉了城下町</button>
-      <button data-key="b">城下町只在城的石垣周圍留下一圈</button>
-      <button data-key="c">沒有，街道和町名大多留著，變成今天市中心的骨架</button>
+      <button data-key="a">廢城令把城下町也一起拆掉了</button>
+      <button data-key="b">城下町只剩下城的石垣周圍留下一圈</button>
+      <button data-key="c">沒有，街道和町名大多留著</button>
     </div>
     <div class="explain" hidden>廢城令管的是城，沒有管街道。人還住在裡面，路就留下來了。第 7 課會細講。</div>
   </div>
@@ -83,9 +83,9 @@
   <div class="exercise quiz" data-answer="a">
     <p class="q">為什麼商人的町人地常常放在街道進城的那一側，而不是緊貼著城？</p>
     <div class="options">
-      <button data-key="a">商人要靠街道帶來人和貨，緊貼著城反而沒有客人</button>
-      <button data-key="b">城旁邊要留給寺院排成防線</button>
-      <button data-key="c">街道旁邊的地比較便宜，大名想省錢</button>
+      <button data-key="a">商人靠街道帶人和貨，緊貼城沒有客人</button>
+      <button data-key="b">城旁邊要全部留給寺院排成防線</button>
+      <button data-key="c">街道旁的地比較便宜，大名想為商人省錢</button>
     </div>
     <div class="explain" hidden>靠近城的位置留給需要隨時趕到的武士。商人的生意看的是人流，所以跟著街道走。</div>
   </div>
@@ -122,9 +122,9 @@
   <div class="exercise quiz" data-answer="b">
     <p class="q">城下町的路在每個轉角都折一下，守的人得到的好處是什麼？</p>
     <div class="options">
-      <button data-key="a">敵人不知道城在哪裡，會直接放棄進攻</button>
-      <button data-key="b">敵人看不到前方、無法直衝，每個轉角都可以擋住或埋伏</button>
-      <button data-key="c">路變長了，敵人走到城門前就累得打不動</button>
+      <button data-key="a">敵人不知道城在哪裡，會直接放棄進攻圍城</button>
+      <button data-key="b">敵人看不到前方、無法直衝，轉角可擋可伏</button>
+      <button data-key="c">路變長了，敵人走到城門前就累得打不動了</button>
     </div>
     <div class="explain" hidden>天守本來就很顯眼，敵人知道城在哪。折路是為了切斷視線和衝勢，把敵人的行動拖慢、拆成一段一段。</div>
   </div>
@@ -139,9 +139,9 @@
   <div class="exercise quiz" data-answer="c">
     <p class="q">「寺町」常常排在城下町外緣、街道的入口附近。最合理的解釋是？</p>
     <div class="options">
-      <button data-key="a">寺院要遠離城裡的武士，避免打擾他們</button>
-      <button data-key="b">外緣的地價低，寺院付不起其他地方的錢</button>
-      <button data-key="c">大寺院有厚牆和大空地，排在入口可以當防線和軍隊的據點</button>
+      <button data-key="a">寺院要遠離城裡的武士，避免被打擾和牽連</button>
+      <button data-key="b">外緣的地價低，寺院付不起其他地方的地價</button>
+      <button data-key="c">大寺院有厚牆和大空地，排在入口可當防線</button>
     </div>
     <div class="explain" hidden>寺院和城下町的防守計畫是一起設計的。外緣、入口是最先遇到敵人的地方，所以把最像堡壘的建築放在那裡。</div>
   </div>
@@ -210,7 +210,7 @@ Quiz.mount(document.getElementById('quiz'), {
       explain: '武士是守城的人，要隨時趕到城裡，所以靠近城，身分越高越近。町人地沿街道，寺社地排在外緣。' },
     { id: 'l6-2', facet: 'l6', level: 2, type: 'choice',
       prompt: '商人的町人地通常沿著什麼排？',
-      options: ['進城的街道和水路', '城的天守台', '山頂的曲輪', '寺院的墓地'],
+      options: ['進城的街道和水路', '城的天守台旁邊', '山頂的曲輪', '寺院的墓地'],
       explain: '商人要的是人流和貨物，街道和水路帶來這兩樣。' },
     { id: 'l6-3', facet: 'l6', level: 2, type: 'choice',
       prompt: '城下町的路故意設計成丁字路、鉤形彎道，主要目的是什麼？',
@@ -218,11 +218,11 @@ Quiz.mount(document.getElementById('quiz'), {
       explain: '看不到前面，就不能一路衝過去；每個轉角還是埋伏和阻擋的位置。' },
     { id: 'l6-4', facet: 'l6', level: 2, type: 'choice',
       prompt: '寺町通常排在城下町的外緣或入口，主要原因是？',
-      options: ['大寺院有厚牆和大空地，可當防線和軍隊的據點', '寺院需要遠離吵鬧的商人', '外緣的空地多，可以蓋大型墓地', '城下町的入口風水比較好'],
+      options: ['寺院有厚牆和大空地，可當防線', '寺院需要遠離吵鬧的商人', '外緣的空地多，可以蓋大型墓地', '城下町的入口風水比較好'],
       explain: '平時是寺院，戰時是現成的堡壘，所以放在最先遇到敵人的地方。' },
     { id: 'l6-5', facet: 'l6', level: 3, type: 'choice',
       prompt: '松江城下町怎麼利用地形分區？',
-      options: ['大橋川以北是武家地，以南是町人地和寺社地', '把武家地建在山頂，町人地建在山腳', '全部町人地都蓋在城的周圍，武家地在外圍', '用海岸線分成東西兩半'],
+      options: ['大橋川以北武家地，以南町人地和寺社地', '把武家地建在山頂，町人地建在山腳', '全部町人地都蓋在城的周圍，武家地在外圍', '用海岸線分成東西兩半'],
       explain: '松江用一條大河把身分分開兩側，寺町在南側。' },
     { id: 'l6-6', facet: 'l6', level: 3, type: 'short',
       prompt: '用兩三句話說明：為什麼城下町的武士住在城旁、商人住在街道旁、寺院排在外緣？',
@@ -231,12 +231,11 @@ Quiz.mount(document.getElementById('quiz'), {
       answer: '武士要隨時趕到城裡，所以靠近城；商人要靠街道帶來人和貨，所以跟著街道走；寺院有厚牆和大空地，排在外緣和入口，戰時可當防線和據點。' },
     { id: 'rv-1', facet: 'review', level: 2, type: 'choice',
       prompt: '（複習第 2 課）障子堀在空堀底部留下格子狀的土堤，目的是？',
-      options: ['掉進去的人被困在一格裡，左右移動不了', '讓雨水均勻排出，堀底不積水', '把堀分成一格一格，養魚當糧食', '標示各家臣負責挖掘的範圍'],
+      options: ['掉進去的人被困在一格，無法左右移動', '讓雨水均勻排出，堀底不積水', '把堀分成一格一格，養魚當糧食', '標示各家臣負責挖掘的範圍'],
       explain: '障子堀像日式拉門的格子，掉進去的人被困在一格裡。山中城（靜岡縣）保存得最好。' },
     { id: 'rv-2', facet: 'review', level: 2, type: 'choice',
       prompt: '（複習第 5 課）廢城令之後，松本城、松江城的天守為什麼沒有被拍賣拆掉？',
-      options: ['地方人士出錢買回，或四處奔走保住', '政府指定為國寶，禁止拆除', '陸軍要拿來當司令部使用', '天守太堅固，拆不動']
-      ,
+      options: ['地方人士出錢買回，或奔走保住', '政府指定為國寶，禁止拆除', '陸軍要拿來當司令部使用', '天守太堅固，拆不動'],
       explain: '松本城、松江城的天守都曾差點被拍賣拆除，靠地方人士出錢買回或奔走才留下來。' },
   ],
 });

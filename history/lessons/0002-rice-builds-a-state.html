@@ -29,10 +29,10 @@
   <div class="exercise quiz" data-answer="c">
     <p class="q">第 1 課說，江戶幕府是怎麼接在安土桃山之後出現的？</p>
     <div class="options">
-      <button data-key="a">秀吉在世時把將軍位讓給家康</button>
-      <button data-key="b">天皇下令改由德川家掌權</button>
-      <button data-key="c">秀吉死後繼承人年幼，大名分成兩派，家康在關原勝出後開幕府</button>
-      <button data-key="d">外國勢力扶持德川家</button>
+      <button data-key="a">秀吉在世時就把將軍位讓給家康，家康順勢開幕府</button>
+      <button data-key="b">天皇下令改由德川家掌權，再開設幕府</button>
+      <button data-key="c">秀吉死後大名分成兩派，家康在關原勝出</button>
+      <button data-key="d">外國勢力扶持德川家，在關原打敗對手</button>
     </div>
     <div class="explain" hidden>每一次交替都有舊權力撐不住的問題。秀吉死後繼承人才六歲，權力出現空缺，家康靠關原之戰填補，維持約 250 年的和平。</div>
   </div>
@@ -67,10 +67,10 @@
   <div class="exercise quiz" data-answer="b">
     <p class="q">奴國、卑彌呼為什麼要派使者去中國？</p>
     <div class="options">
-      <button data-key="a">想向中國學習種稻</button>
-      <button data-key="b">用中國皇帝的認可提高自己在列島內的地位</button>
-      <button data-key="c">請中國派兵幫忙打小國</button>
-      <button data-key="d">去中國做生意</button>
+      <button data-key="a">想向中國學習稻作與鑄鐵技術</button>
+      <button data-key="b">靠中國皇帝的認可提高地位</button>
+      <button data-key="c">請中國派兵幫忙討伐周邊的小國</button>
+      <button data-key="d">為了到中國做生意、換取財物</button>
     </div>
     <div class="explain" hidden>金印和封號是中國皇帝的背書。在小國互相競爭的列島上，有背書的一方更有份量。</div>
   </div>
@@ -148,7 +148,7 @@ Quiz.mount(document.getElementById('quiz'), {
   questions: [
     { id: 'l2-1', facet: 'l2', level: 1, type: 'choice',
       prompt: '繩文時代的人主要靠什麼生活？',
-      options: ['採集、狩獵與捕魚', '大規模種植水稻', '與中國貿易維生', '放牧牛羊'],
+      options: ['採集、狩獵與捕魚', '靠大規模種植水稻為生', '靠與中國貿易維生', '靠放牧牛羊維生'],
       explain: '繩文以狩獵、採集、捕魚為主，部分地區有初步栽培。稻作要到彌生才傳入。' },
     { id: 'l2-2', facet: 'l2', level: 2, type: 'choice',
       prompt: '為什麼稻作會讓社會出現階級？',
@@ -156,15 +156,15 @@ Quiz.mount(document.getElementById('quiz'), {
       explain: '米可以儲存，產生剩餘糧食。誰控制糧食的分配，誰就有權力，貧富與階級跟著出現。' },
     { id: 'l2-3', facet: 'l2', level: 2, type: 'choice',
       prompt: '彌生時代為什麼出現挖了壕溝的聚落？',
-      options: ['聚落之間常為田和水爭戰', '防範海嘯', '方便灌溉稻田', '宗教儀式需要'],
+      options: ['防備聚落間的爭戰', '防範海嘯與洪水侵襲', '方便引水灌溉稻田', '舉行宗教儀式的需要'],
       explain: '稻田和水源值得搶，聚落之間爭戰頻繁，壕溝是防禦工事，吉野之里是代表。' },
     { id: 'l2-4', facet: 'l2', level: 2, type: 'choice',
       prompt: '用三格拆卑彌呼，「問題」那一格是什麼？',
-      options: ['小國之間長期戰亂', '稻米產量下降', '中國軍隊入侵', '天皇家內部分裂'],
+      options: ['小國之間長期戰亂', '稻米連年歉收，糧食不足', '中國軍隊渡海入侵', '倭王家族內部分裂'],
       explain: '倭國大亂，小國打到疲憊，才共同推舉一位女王，形成聯盟。' },
     { id: 'l2-5', facet: 'l2', level: 3, type: 'choice',
       prompt: '前方後圓墳從奈良一帶擴散到各地，通常被解讀為什麼？',
-      options: ['各地首領加入以大和為中心的聯盟', '各地流行同一種建築', '天皇親自巡行全國', '佛教寺院大量興建'],
+      options: ['加入以大和為中心的聯盟', '各地開始流行同一種建築樣式', '天皇親自巡行全國各地', '佛教寺院在各地大量興建'],
       explain: '同一種造型代表加入同一個以大和為中心的聯盟，這個聯盟就是後來朝廷的前身。' },
     { id: 'l2-6', facet: 'l2', level: 3, type: 'short',
       prompt: '朋友問你「天皇家是怎麼來的？」，用幾句話從稻作講到大和政權。',
@@ -173,7 +173,7 @@ Quiz.mount(document.getElementById('quiz'), {
       answer: '稻作傳入後有了剩餘糧食，管糧食的人有權力，產生階級；聚落為田和水開戰，併成小國；小國打到疲憊，共立卑彌呼，形成聯盟；古墳時代以奈良一帶為中心的大和聯盟擴大，領袖就是天皇家的源頭。' },
     { id: 'rv-1', facet: 'review', level: 1, type: 'choice',
       prompt: '（複習第 1 課）鎌倉幕府被推翻後，接下來發生了什麼？',
-      options: ['天皇親政（建武新政）很快失敗，足利氏改在京都開幕府', '天皇親政穩定下來，幕府從此消失', '織田信長進京，統一全國', '西方列強叩關，幕府垮台'],
+      options: ['建武新政很快失敗，足利氏在京都開幕府', '天皇親政穩定下來，鎌倉幕府從此消失', '織田信長進京，開始統一全國的戰事', '西方列強叩關，迫使幕府交出政權'],
       explain: '推翻鎌倉幕府後天皇想親政，卻很快失敗，足利氏在京都另開幕府，進入室町時代。' },
   ],
 });
