@@ -1,0 +1,121 @@
+/* 複習系統（shared/drill.js）的樣式。只用 style.css 的色彩變數，四種外觀都能套用。 */
+.dr-host { margin: 18px 0; }
+.dr-card { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; font-size: .97rem; }
+.dr-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: .8rem; color: var(--muted); margin-bottom: .5em; flex-wrap: wrap; }
+.dr-type { border: 1px solid var(--line); border-radius: 999px; padding: 0 .6em; }
+.dr-stem { font-weight: 500; margin: .3em 0 .8em; line-height: 1.7; }
+.dr-hint { font-size: .85rem; color: var(--muted); margin: .2em 0 .6em; }
+.dr-photo { margin: 0 0 .8em; }
+.dr-photo img { display: block; width: 100%; max-height: 340px; object-fit: contain; border-radius: 6px; background: var(--line); }
+.dr-photo figcaption { font-size: .82rem; color: var(--muted); margin-top: 4px; }
+
+.dr-card button { font: inherit; color: var(--ink); background: transparent; border: 1px solid var(--line); border-radius: 8px; cursor: pointer; }
+.dr-card button:hover:not(:disabled) { border-color: var(--muted); }
+.dr-card button:disabled { cursor: default; }
+.dr-card button:focus-visible, .dr-host .btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.dr-opts { display: flex; flex-direction: column; gap: 8px; }
+.dr-opt { text-align: left; padding: 9px 12px; line-height: 1.6; }
+.dr-opt.sel { border-color: var(--accent); background: var(--accent-soft); }
+.dr-opt.right { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.dr-opt.bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.dr-opt .mark { display: inline-block; min-width: 1.6em; font-weight: 700; }
+
+/* 排序 */
+.dr-label { font-size: .82rem; color: var(--muted); margin: .8em 0 .3em; }
+.dr-seq, .dr-pool { display: flex; flex-direction: column; gap: 6px; min-height: 2.4em; }
+.dr-seq { border: 1px dashed var(--line); border-radius: 8px; padding: 8px; }
+.dr-seq:empty::before { content: "點下面的卡片，依序放到這裡。點已放的卡片可以拿回去。"; color: var(--muted); font-size: .85rem; }
+.dr-item { text-align: left; padding: 7px 11px; line-height: 1.55; }
+.dr-item .num { display: inline-block; min-width: 1.6em; font-weight: 700; color: var(--accent); }
+.dr-item.right { background: var(--good-soft); border-color: var(--good); }
+.dr-item.bad { background: var(--bad-soft); border-color: var(--bad); }
+.dr-tag { display: inline-block; font-size: .72rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 .5em; margin-left: .5em; color: var(--muted); white-space: nowrap; }
+.dr-tools { margin-top: 6px; }
+.dr-tools button { padding: 3px 12px; font-size: .85rem; }
+
+/* 找錯環節 */
+.dr-chain { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.dr-chain li { position: relative; }
+.dr-chain li + li::before { content: "↓"; display: block; text-align: center; color: var(--muted); font-size: .8rem; line-height: 1; margin: 0 0 4px; }
+.dr-step { width: 100%; text-align: left; padding: 9px 12px; line-height: 1.6; }
+.dr-step .num { display: inline-block; min-width: 1.6em; font-weight: 700; color: var(--accent); }
+.dr-step.sel { border-color: var(--accent); background: var(--accent-soft); }
+.dr-step.flaw { background: var(--bad-soft); border-color: var(--bad); }
+.dr-step.right { background: var(--good-soft); border-color: var(--good); }
+
+/* 找錯導遊 */
+.dr-guide { display: flex; flex-direction: column; gap: 6px; }
+.dr-sent { text-align: left; padding: 8px 12px; line-height: 1.7; }
+.dr-sent .num { display: inline-block; min-width: 1.6em; font-weight: 700; color: var(--accent); }
+.dr-sent.sel { border-color: var(--accent); background: var(--accent-soft); }
+.dr-sent.flaw { background: var(--bad-soft); border-color: var(--bad); }
+.dr-fixq { border-top: 1px solid var(--line); margin-top: 10px; padding-top: 8px; }
+.dr-fixq .dr-quote { color: var(--bad); font-size: .92rem; margin: 0 0 .4em; }
+
+/* 時代軸 */
+.dr-eras { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.dr-era { flex: 1 1 22%; min-width: 74px; border: 0 !important; border-right: 1px solid var(--line) !important; border-radius: 0 !important; padding: 8px 4px; text-align: center; line-height: 1.35; }
+.dr-era:last-child { border-right: 0 !important; }
+.dr-era small { display: block; font-size: .7rem; color: var(--muted); }
+.dr-era.sel { background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--accent); }
+.dr-era.right { background: var(--good-soft); box-shadow: inset 0 -3px 0 var(--good); }
+.dr-era.bad { background: var(--bad-soft); box-shadow: inset 0 -3px 0 var(--bad); }
+
+.dr-card textarea { min-height: 80px; }
+
+/* 信心與動作列 */
+.dr-conf { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 14px 0 4px; font-size: .88rem; color: var(--muted); }
+.dr-conf button { padding: 4px 14px; }
+.dr-conf button.sel { border-color: var(--accent); background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+.dr-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.dr-actions .btn { padding: 8px 20px; }
+.dr-actions .btn:disabled { opacity: .45; cursor: default; }
+.dr-grade { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.dr-grade button { padding: 6px 14px; }
+
+.dr-fb { margin-top: 12px; padding: 10px 12px; border-radius: 8px; font-size: .93rem; line-height: 1.75; border: 1px solid var(--line); }
+.dr-fb.ok { background: var(--good-soft); border-color: var(--good); }
+.dr-fb.mid { background: var(--mid-soft); border-color: var(--mid); }
+.dr-fb.no { background: var(--bad-soft); border-color: var(--bad); }
+.dr-fb p { margin: .3em 0; }
+.dr-fb .ans { font-weight: 500; }
+
+/* 進度與結果 */
+.dr-bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; margin: 6px 0 2px; }
+.dr-bar > i { display: block; height: 100%; background: var(--accent); }
+.dr-res { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; margin: 14px 0; }
+.dr-res h3 { margin: 0 0 .5em; font-size: 1.05rem; }
+.dr-res table { font-size: .9rem; }
+.dr-res td, .dr-res th { padding: 6px 8px; }
+.dr-res .sum { margin: .3em 0; }
+.dr-chip { display: inline-block; font-size: .78rem; padding: 0 .6em; border-radius: 999px; border: 1px solid var(--line); white-space: nowrap; }
+.dr-chip.sure { background: var(--good-soft); border-color: var(--good); color: var(--good); }
+.dr-chip.guess { background: var(--mid-soft); border-color: var(--mid); color: var(--mid); }
+.dr-chip.wrong, .dr-chip.wrongsure { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+.dr-chip.none { color: var(--muted); }
+.dr-stack { display: flex; height: 12px; border-radius: 6px; overflow: hidden; background: var(--line); min-width: 90px; }
+.dr-stack i { display: block; height: 100%; }
+.dr-stack .s { background: var(--good); }
+.dr-stack .g { background: var(--mid); }
+.dr-stack .w { background: var(--bad); }
+.dr-note { font-size: .85rem; color: var(--muted); }
+.dr-start { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 18px; }
+.dr-start p { margin: .3em 0; }
+.dr-wrongitem { border-top: 1px solid var(--line); padding: 8px 0; font-size: .92rem; }
+.dr-wrongitem:first-child { border-top: 0; }
+.dr-copybox { width: 100%; min-height: 160px; font-size: .85rem; }
+.dr-tabs { display: flex; gap: 8px; margin: 16px 0 0; flex-wrap: wrap; }
+.dr-tabs button { font: inherit; padding: 6px 16px; border-radius: 8px; border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; }
+.dr-tabs button[aria-selected="true"] { background: var(--accent-soft); border-color: var(--accent); font-weight: 700; }
+.dr-toc li .small { display: block; }
+
+@media (max-width: 480px) {
+  .dr-card, .dr-res, .dr-start { padding: 14px 12px; }
+  .dr-res table { font-size: .82rem; }
+  .dr-res td, .dr-res th { padding: 5px 4px; }
+}
+@media print { .dr-conf, .dr-actions, .dr-tabs { display: none; } }
+.dr-sent[data-flag]:not(.flaw) { border-style: dashed; border-color: var(--mid); }
+.dr-tabs + [role="tabpanel"] { margin-top: 12px; }
+.dr-photo.small img { max-height: 150px; width: auto; max-width: 100%; margin: 0 auto; }
