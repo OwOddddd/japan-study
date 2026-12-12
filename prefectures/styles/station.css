@@ -1,0 +1,154 @@
+/* 車站 1：站名牌
+   頁首是一塊站名牌（上下兩條路線色、左右是上一縣與下一縣），內文沿著一條直的路線往下走，每段是一站。 */
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Huninn&display=swap');
+
+:root { --ink: #23272b; --muted: #6b7378; --bg: #f3f4f3; --card: #fff; --rule: #d5d9db; --line: #2e8b57; }
+html[data-region="hokkaido"] { --line: #2f7fc1; }
+html[data-region="tohoku"]   { --line: #2e9b4f; }
+html[data-region="kanto"]    { --line: #e07b1a; }
+html[data-region="chubu"]    { --line: #7a4fb0; }
+html[data-region="kinki"]    { --line: #0f8ea0; }
+html[data-region="chugoku"]  { --line: #c9502e; }
+html[data-region="shikoku"]  { --line: #1a7fa8; }
+html[data-region="kyushu"]   { --line: #d23a6a; }
+html[data-region="all"]      { --line: #33393d; }
+
+body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; color: var(--ink); background: var(--bg); font-size: 17px; }
+h1, h2, h3 { font-feature-settings: 'palt'; }
+a:focus-visible { outline: 3px solid var(--line); outline-offset: 2px; }
+
+/* ---------- 站名牌（吊在照片前面） ---------- */
+.pref-hero { display: grid; grid-template-columns: 1fr min(920px, calc(100% - 32px)) 1fr; background: var(--bg); }
+.pref-hero > * { grid-column: 2; }
+.pref-crumbs { grid-row: 1; font-size: 13px; color: var(--muted); padding: 10px 0; }
+.pref-crumbs a { color: var(--muted); }
+.hero-img { grid-row: 2; grid-column: 1 / -1; }
+.hero-img img { width: 100%; height: clamp(220px, 34vw, 400px); object-fit: cover; }
+.hero-main { grid-row: 3; position: relative; z-index: 1; margin-top: -110px; text-align: center; padding: 34px 90px 16px;
+  background: linear-gradient(var(--line) 0 10px, #fff 10px 14px, var(--line) 14px 17px, transparent 17px), var(--card);
+  border-radius: 6px 6px 0 0; box-shadow: 0 -2px 0 #0000000d inset, 0 14px 30px #0000001f; }
+.hero-main::before, .hero-main::after { content: ""; position: absolute; top: -48px; width: 6px; height: 48px; background: linear-gradient(90deg, #6d757a, #9aa2a6 50%, #5c6367); }
+.hero-main::before { left: 18%; } .hero-main::after { right: 18%; }
+.pref-name { font-size: clamp(44px, 8.5vw, 84px); font-weight: 900; letter-spacing: .14em; margin: 0; padding-left: .14em; line-height: 1.15; }
+.pref-kana { margin: 2px 0 0; font-size: clamp(16px, 2.4vw, 22px); font-weight: 700; letter-spacing: .32em; padding-left: .32em; }
+.pref-roman { margin: 0; font-family: 'Huninn', sans-serif; font-size: 14px; letter-spacing: .28em; padding-left: .28em; color: var(--muted); text-transform: uppercase; }
+.hero-region { position: absolute; right: 18px; top: 30px; margin: 0; font-size: 12px; color: var(--muted); text-align: right; line-height: 1.4; }
+.hero-region::after { content: "Region"; display: block; font-family: 'Huninn', sans-serif; font-size: 10px; letter-spacing: .15em; }
+.pref-code { position: absolute; left: 18px; top: 30px; margin: 0; width: 60px; height: 60px; border: 5px solid var(--line); border-radius: 9px;
+  display: grid; place-content: center; text-align: center; line-height: 1; font-family: 'Huninn', sans-serif; background: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--rule); }
+.code-letter { font-size: 12px; color: var(--line); font-weight: 700; }
+.code-num { font-size: 23px; font-weight: 700; }
+.pref-adj { grid-row: 4; position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; background: var(--line); color: #fff;
+  padding: 8px 18px 10px; border-radius: 0 0 6px 6px; box-shadow: 0 14px 30px #0000001f; }
+.pref-adj::before { content: ""; grid-column: 2; grid-row: 1; width: 0; height: 0; border-left: 10px solid transparent; border-right: 10px solid transparent; border-top: 10px solid #fff; opacity: .9; }
+.pref-adj a { display: flex; flex-direction: column; line-height: 1.3; border-radius: 4px; padding: 2px 6px; }
+.pref-adj a:hover { background: #ffffff26; }
+.pref-adj .prev { grid-column: 1; justify-self: start; }
+.pref-adj .next { grid-column: 3; justify-self: end; text-align: right; }
+.pref-adj small { font-size: 11px; opacity: .85; }
+.pref-adj span { font-weight: 700; font-size: 17px; }
+.pref-adj .prev span::before { content: "◀ "; font-size: 12px; }
+.pref-adj .next span::after { content: " ▶"; font-size: 12px; }
+.pref-index .hero-region, .pref-index .pref-code { display: none; }
+.pref-index .hero-main { border-radius: 6px; padding-bottom: 22px; }
+
+/* ---------- 內文 ---------- */
+.pref-main { max-width: 860px; margin: 0 auto; padding: 28px 16px 40px; }
+.pref-main h2 { font-size: 24px; font-weight: 900; margin: 0 0 14px; }
+
+.pref-facts { display: grid; grid-template-columns: 1fr 200px; gap: 20px; align-items: center; background: var(--card); border-radius: 12px; padding: 20px; margin-bottom: 28px; box-shadow: 0 1px 0 var(--rule); }
+.pref-facts h2 { grid-column: 1 / -1; margin: 0; font-size: 18px; }
+.pref-facts dl { margin: 0; display: grid; gap: 8px; }
+.pref-facts dl div { display: flex; align-items: center; gap: 12px; }
+.pref-facts dt { flex: none; width: 6.5em; text-align: center; font-size: 13px; background: #3b4247; color: #fff; border-radius: 4px; padding: 2px 0; }
+.pref-facts dd { margin: 0; font-weight: 500; }
+
+.tile { background: #dfe3e5; border-radius: 3px; color: #fff; }
+.tile.here { background: var(--line); box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--line); z-index: 1; border-radius: 50%; }
+.tilemap.big .tile { border-radius: 6px; font-weight: 700; }
+.tilemap.big .tile[data-region="hokkaido"] { background: #2f7fc1; }
+.tilemap.big .tile[data-region="tohoku"]   { background: #2e9b4f; }
+.tilemap.big .tile[data-region="kanto"]    { background: #e07b1a; }
+.tilemap.big .tile[data-region="chubu"]    { background: #7a4fb0; }
+.tilemap.big .tile[data-region="kinki"]    { background: #0f8ea0; }
+.tilemap.big .tile[data-region="chugoku"]  { background: #c9502e; }
+.tilemap.big .tile[data-region="shikoku"]  { background: #1a7fa8; }
+.tilemap.big .tile[data-region="kyushu"]   { background: #d23a6a; }
+.tilemap.big .tile:hover { transform: scale(1.12); z-index: 2; box-shadow: 0 0 0 3px #fff; }
+
+.pref-intro { margin-bottom: 30px; }
+.points { list-style: none; counter-reset: pt; padding: 0; margin: 0; display: grid; gap: 12px; }
+.points li { counter-increment: pt; position: relative; padding: 14px 16px 14px 64px; background: var(--card); border-radius: 10px; }
+.points li::before { content: counter(pt, decimal-leading-zero); position: absolute; left: 14px; top: 14px; width: 36px; height: 36px; border-radius: 50%;
+  border: 4px solid var(--line); display: grid; place-items: center; font: 700 14px/1 'Huninn', sans-serif; }
+.points b { display: block; }
+
+/* 目次：橫的路線圖 */
+.pref-toc { margin: 0 -16px 34px; padding: 0 16px; overflow-x: auto; }
+.pref-toc h2 { font-size: 15px; color: var(--muted); font-weight: 700; }
+.pref-toc ol { list-style: none; margin: 0; padding: 0 0 6px; display: flex; min-width: 620px;
+  background: linear-gradient(var(--line), var(--line)) 0 13px / 100% 8px no-repeat; }
+.pref-toc li { flex: 1; text-align: center; }
+.pref-toc a { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 13px; font-weight: 700; }
+.pref-toc .t-mark { width: 34px; height: 34px; border-radius: 50%; background: #fff; border: 5px solid var(--line); display: grid; place-items: center; font-size: 13px; }
+.pref-toc a:hover .t-mark { background: var(--line); color: #fff; }
+
+/* 每段是路線上的一站 */
+.topic { position: relative; padding: 0 0 34px 64px; }
+.topic::before { content: ""; position: absolute; left: 21px; top: 0; bottom: 0; width: 8px; background: var(--line); }
+.topic:last-of-type::before, .region-block:last-of-type::before { bottom: auto; height: 24px; }
+.topic h2 { display: flex; align-items: center; min-height: 50px; }
+.topic h2 .t-mark { position: absolute; left: 0; top: 0; width: 50px; height: 50px; border-radius: 50%; background: #fff; border: 7px solid var(--line);
+  display: grid; place-items: center; font-size: 17px; }
+.topic > :not(h2) { background: var(--card); margin: 0; padding: 0 22px 12px; }
+.topic > h2 + * { padding-top: 20px; border-radius: 12px 12px 0 0; }
+.topic > :last-child { padding-bottom: 18px; border-radius: 0 0 12px 12px; }
+.topic-img { padding-bottom: 16px !important; }
+.topic-img img { border-radius: 8px; aspect-ratio: 16 / 9; object-fit: cover; width: 100%; }
+.topic-img figcaption { font-size: 13px; color: var(--muted); margin-top: 6px; }
+.topic p { line-height: 1.9; }
+.topic .see { padding-top: 14px; border-top: 1px solid var(--rule); }
+.see { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 0; }
+.see::before { content: "相關課程"; font-size: 12px; font-weight: 700; background: #f2c200; color: #222; padding: 2px 8px; border-radius: 3px; }
+.see a { font-size: 14px; font-weight: 700; border: 2px solid var(--line); border-radius: 999px; padding: 1px 12px; text-decoration: none; background: #fff; }
+.see a:hover { background: var(--line); color: #fff; }
+
+.pref-spots h2 { font-size: 22px; }
+.spots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+.spots li { background: var(--card); border-radius: 10px; overflow: hidden; border-top: 6px solid var(--line); }
+.spots img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; }
+.spots h3 { font-size: 16px; margin: 10px 12px 2px; }
+.spots p { margin: 0 12px 12px; font-size: 14px; color: var(--muted); }
+
+.sources { margin-top: 30px; font-size: 14px; color: var(--muted); }
+.sources summary { cursor: pointer; font-weight: 700; }
+
+.pref-foot { display: flex; justify-content: space-between; gap: 10px; background: var(--line); color: #fff; padding: 14px max(16px, calc((100% - 860px) / 2 + 16px)); font-weight: 700; }
+
+/* 一覽頁 */
+.pref-intro > p { background: var(--card); border-radius: 10px; padding: 14px 16px; margin: 0; }
+.pref-map { margin: 30px 0 40px; }
+.pref-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+.pref-list a { display: flex; align-items: baseline; gap: 8px; background: var(--card); border-radius: 8px; padding: 8px 10px; }
+.pl-num { font: 700 13px/1 'Huninn', sans-serif; border: 3px solid var(--ink); border-radius: 50%; width: 30px; height: 30px; display: grid; place-items: center; flex: none; align-self: center; }
+.pl-name { font-weight: 700; }
+.pl-kana { font-size: 12px; color: var(--muted); }
+.pref-list a:hover { outline: 3px solid var(--ink); }
+
+@media (max-width: 640px) {
+  /* 目次：手機寬改成兩排各 4 站，每排各畫一條路線，不用橫滑 */
+  .pref-toc { overflow: visible; }
+  .pref-toc ol { min-width: 0; flex-wrap: wrap; row-gap: 14px; background: linear-gradient(var(--line), var(--line)) 0 13px / 100% 8px no-repeat, linear-gradient(var(--line), var(--line)) 0 calc(13px + 50% + 4px) / 100% 8px no-repeat; }
+  .pref-toc li { flex: 0 0 25%; }
+  body { font-size: 16px; }
+  .pref-code { width: 44px; height: 44px; border-width: 4px; top: 24px; left: 10px; }
+  .code-num { font-size: 17px; }
+  .hero-region { top: 24px; right: 10px; }
+  .hero-main { padding: 74px 12px 14px; margin-top: -70px; }
+  .hero-main::before, .hero-main::after { top: -36px; height: 36px; }
+  .topic > :not(h2) { padding-left: 16px; padding-right: 16px; }
+  .pref-facts { grid-template-columns: 1fr; }
+  .tilemap:not(.big) { max-width: 220px; }
+  .topic { padding-left: 54px; }
+  .spots { grid-template-columns: 1fr 1fr; gap: 10px; }
+}

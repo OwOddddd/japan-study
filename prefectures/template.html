@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant" data-region="{{REGION_KEY}}" data-pref="{{CODE}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{NAME}}｜各縣篇</title>
+<link rel="stylesheet" href="../styles/base.css">
+<link rel="stylesheet" id="pref-style" href="../styles/station.css">
+<script src="../assets/data.js"></script>
+<script src="../assets/pref.js"></script>
+</head>
+<body class="pref-page">
+
+<header class="pref-hero">
+  <nav class="pref-crumbs"><a href="../../index.html">日本學習</a> › <a href="../index.html">各縣篇</a> › <span>{{REGION}}</span></nav>
+  <div class="hero-main">
+    <p class="pref-code"><span class="code-letter">P</span><span class="code-num">{{CODE}}</span></p>
+    <p class="hero-region">{{REGION}}地方</p>
+    <h1 class="pref-name" data-initial="{{INITIAL}}">{{NAME}}</h1>
+    <p class="pref-kana" lang="ja">{{KANA}}</p>
+    <p class="pref-roman" lang="en">{{ROMAJI}}</p>
+  </div>
+  <figure class="hero-img"><img src="{{HERO_SRC}}" alt="{{HERO_ALT}}"><figcaption>{{HERO_ALT}}</figcaption></figure>
+  <nav class="pref-adj">
+    <a class="prev" href="{{PREV_FILE}}"><small>上一縣</small><span>{{PREV}}</span></a>
+    <a class="next" href="{{NEXT_FILE}}"><small>下一縣</small><span>{{NEXT}}</span></a>
+  </nav>
+</header>
+
+<main class="pref-main">
+
+<section class="pref-facts">
+  <h2>基本資料</h2>
+  <dl>
+    <div><dt>縣廳所在地</dt><dd>{{CAPITAL}}</dd></div>
+    <div><dt>面積</dt><dd>{{AREA}}</dd></div>
+    <div><dt>人口</dt><dd>{{POP}}</dd></div>
+    <div><dt>舊國名</dt><dd>{{PROV}}</dd></div>
+    <div><dt>地方</dt><dd>{{REGION}}</dd></div>
+  </dl>
+  <figure class="map-fig">
+  <div class="tilemap" data-here="{{CODE}}" aria-label="{{NAME}}在日本的位置"></div>
+  <figcaption class="map-note">位置示意，格子不代表實際縣界與大小</figcaption>
+  </figure>
+</section>
+
+<!--CONTENT-->
+<section class="pref-intro">
+  <h2>一分鐘認識{{SHORT}}</h2>
+  <ol class="points">
+    <li><b>（測試）第一個重點的標題</b>這裡用一兩句話說明{{NAME}}最值得先知道的事，長度大約一行半到兩行。</li>
+    <li><b>（測試）第二個重點的標題</b>這裡用一兩句話說明第二件事，讓第一次來的人讀完三點就知道這個縣的輪廓。</li>
+    <li><b>（測試）第三個重點的標題</b>這裡用一兩句話說明第三件事，三點之間最好分屬歷史、地理、生活不同面向。</li>
+  </ol>
+</section>
+
+<nav class="pref-toc">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#history"><span class="t-mark">史</span>歷史</a></li>
+    <li><a href="#geography"><span class="t-mark">地</span>地理</a></li>
+    <li><a href="#religion"><span class="t-mark">宗</span>寺社與信仰</a></li>
+    <li><a href="#festivals"><span class="t-mark">祭</span>祭典</a></li>
+    <li><a href="#food"><span class="t-mark">食</span>飲食</a></li>
+    <li><a href="#castles"><span class="t-mark">城</span>城與建築</a></li>
+    <li><a href="#railways"><span class="t-mark">鐵</span>鐵道交通</a></li>
+    <li><a href="#japanese"><span class="t-mark">語</span>方言與地名</a></li>
+  </ol>
+</nav>
+
+<section class="topic" id="history" data-topic="history">
+  <h2><span class="t-mark">史</span>歷史</h2>
+  <figure class="topic-img"><img src="../assets/test/photo-1.svg" alt="測試圖片"><figcaption>（測試）圖片說明，約一行。</figcaption></figure>
+  <p>（測試文字）這一段放{{NAME}}的歷史概要。從古代這片土地屬於哪個國講起，接著是中世紀由哪些勢力控制、江戶時代分成哪些藩，最後是明治以後怎麼合併成現在的{{NAME}}。一段大約一百五十字，讀起來不超過一分鐘。</p>
+  <p>（測試文字）第二段挑一件最能代表這個縣的歷史事件，講清楚它發生的原因和留下的影響。這段同樣控制在一百五十字左右，細節交給相關課程。</p>
+  <p class="see">{{SEE_history}}</p>
+</section>
+
+<section class="topic" id="geography" data-topic="geography">
+  <h2><span class="t-mark">地</span>地理</h2>
+  <figure class="topic-img"><img src="../assets/test/photo-2.svg" alt="測試圖片"><figcaption>（測試）圖片說明，約一行。</figcaption></figure>
+  <p>（測試文字）這一段放{{NAME}}的地形與氣候：主要的山地、平原和河川在哪裡，靠哪一片海，冬天和夏天各是什麼樣子。地形決定了人住在哪裡、種什麼，所以這段是後面幾段的基礎。</p>
+  <p>（測試文字）第二段放主要城市的分布，以及縣內幾個地區的差別，例如沿海和山區、縣廳所在地和其他城市。長度和上一段差不多。</p>
+  <p class="see">{{SEE_geography}}</p>
+</section>
+
+<section class="topic" id="religion" data-topic="religion">
+  <h2><span class="t-mark">宗</span>寺社與信仰</h2>
+  <p>（測試文字）這一段放{{NAME}}最重要的神社或寺院，說明它祭祀什麼、為什麼會在這裡。沒有配圖的段落，用來估算純文字段落的版面。</p>
+  <p class="see">{{SEE_religion}}</p>
+</section>
+
+<section class="topic" id="festivals" data-topic="festivals">
+  <h2><span class="t-mark">祭</span>祭典</h2>
+  <figure class="topic-img"><img src="../assets/test/photo-3.svg" alt="測試圖片"><figcaption>（測試）圖片說明，約一行。</figcaption></figure>
+  <p>（測試文字）這一段放{{NAME}}代表性的祭典：在哪個月、哪個地方舉行，看點是什麼，和這個縣的歷史或產業有什麼關係。一段大約一百二十字。</p>
+  <p class="see">{{SEE_festivals}}</p>
+</section>
+
+<section class="topic" id="food" data-topic="food">
+  <h2><span class="t-mark">食</span>飲食</h2>
+  <figure class="topic-img"><img src="../assets/test/photo-4.svg" alt="測試圖片"><figcaption>（測試）圖片說明，約一行。</figcaption></figure>
+  <p>（測試文字）這一段放{{NAME}}的名產與鄉土料理，重點放在「為什麼這裡會吃這個」：氣候、物產或交通怎麼造成這種吃法。</p>
+  <p>（測試文字）第二段可以放一兩樣到當地值得一試的食物，或是和鄰縣容易混淆的地方。</p>
+  <p class="see">{{SEE_food}}</p>
+</section>
+
+<section class="topic" id="castles" data-topic="castles">
+  <h2><span class="t-mark">城</span>城與建築</h2>
+  <p>（測試文字）這一段放{{NAME}}的城、城下町和代表性建築。有現存天守或重要的城跡時，說明它的位置為什麼選在那裡；沒有的縣就放古民家、町並或近代建築。</p>
+  <p class="see">{{SEE_castles}}</p>
+</section>
+
+<section class="topic" id="railways" data-topic="railways">
+  <h2><span class="t-mark">鐵</span>鐵道交通</h2>
+  <p>（測試文字）這一段放{{NAME}}的主要路線：新幹線有沒有經過、縣內的主要幹線和私鐵，從東京或大阪過來大約要多久。</p>
+  <p class="see">{{SEE_railways}}</p>
+</section>
+
+<section class="topic" id="japanese" data-topic="japanese">
+  <h2><span class="t-mark">語</span>方言與地名</h2>
+  <p>（測試文字）這一段放{{NAME}}的方言特色，舉一兩個常聽到的說法，以及縣內難唸的地名。需要發音的地方之後會加 VOICEVOX 音檔。</p>
+  <p class="see">{{SEE_japanese}}</p>
+</section>
+
+<section class="pref-spots" id="spots">
+  <h2>到現場看什麼</h2>
+  <ul class="spots">
+    <li><img src="../assets/test/spot.svg" alt="測試圖片"><h3>（測試）地點一</h3><p>一句話說明為什麼值得去，約二十字。</p></li>
+    <li><img src="../assets/test/spot.svg" alt="測試圖片"><h3>（測試）地點二</h3><p>一句話說明為什麼值得去，約二十字。</p></li>
+    <li><img src="../assets/test/spot.svg" alt="測試圖片"><h3>（測試）地點三</h3><p>一句話說明為什麼值得去，約二十字。</p></li>
+    <li><img src="../assets/test/spot.svg" alt="測試圖片"><h3>（測試）地點四</h3><p>一句話說明為什麼值得去，約二十字。</p></li>
+  </ul>
+</section>
+
+<!--/CONTENT-->
+
+<p class="see places-more">更多地點：<a href="../../places/index.html">現地索引</a>依地區列出各課「到現場看什麼」提到的地方。</p>
+
+<details class="sources"><summary>資料來源</summary><ol>
+{{BASIC_SOURCES}}
+</ol></details>
+
+</main>
+
+<footer class="pref-foot">
+  <a class="prev" href="{{PREV_FILE}}">← {{PREV}}</a>
+  <a class="all" href="../index.html">47 都道府縣一覽</a>
+  <a class="next" href="{{NEXT_FILE}}">{{NEXT}} →</a>
+</footer>
+
+</body>
+</html>

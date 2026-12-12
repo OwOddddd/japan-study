@@ -264,3 +264,56 @@ html[data-skin="route"][data-topic="home"][data-theme="dark"] { --map: #1a1e22; 
 .home-route .metro-legend button i { font-style: normal; font-family: var(--sans); font-weight: 700; font-size: 12px; line-height: 1; width: 20px; height: 20px; display: grid; place-items: center; border: 3px solid var(--c); border-radius: 4px; }
 .home-route .metro-legend button[aria-pressed="true"] { border-color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); }
 @media (max-width: 640px) { .home-route .metro { border-width: 5px; } }
+
+/* ---------- 各縣篇入口（版型見 home.js 的 PREF） ---------- */
+.home .pmini { display: grid; grid-template-columns: repeat(15, 7px); grid-auto-rows: 7px; gap: 1px; flex: none; }
+.home .pmini i { display: block; border-radius: 1px; }
+.home .pmini .r-hokkaido { background: #4f8fd1; } .home .pmini .r-tohoku { background: #3fa36b; } .home .pmini .r-kanto { background: #e0a020; } .home .pmini .r-chubu { background: #8a6fd0; }
+.home .pmini .r-kinki { background: #d95a6a; } .home .pmini .r-chugoku { background: #2fa3a3; } .home .pmini .r-shikoku { background: #c9852f; } .home .pmini .r-kyushu { background: #c45a9a; }
+
+/* 路線圖：出口看板（黃底黑字） */
+.home-route .pref-exit { display: flex; align-items: center; gap: 16px; margin-top: 22px; padding: 12px 16px; background: #f2b705; color: #111; text-decoration: none; border-radius: 3px; box-shadow: 0 8px 0 -4px rgba(0,0,0,.25); font-family: var(--sans); }
+.home-route .pref-exit .ex-sign { display: grid; place-items: center; flex: none; width: 64px; height: 64px; background: #111; color: #f2b705; border-radius: 3px; line-height: 1.1; }
+.home-route .pref-exit .ex-sign b { font-size: 22px; letter-spacing: .08em; }
+.home-route .pref-exit .ex-sign small { font-size: 11px; letter-spacing: .2em; }
+.home-route .pref-exit .ex-txt { display: grid; min-width: 0; flex: 1; }
+.home-route .pref-exit .ex-txt b { font-size: 22px; letter-spacing: .1em; }
+.home-route .pref-exit .ex-txt small { font-size: 13px; }
+.home-route .pref-exit .pmini { padding: 6px; background: #111; border-radius: 3px; }
+.home-route .pref-exit .ex-arrow { font-size: 34px; font-weight: 700; flex: none; transition: transform .2s; }
+.home-route .pref-exit:hover .ex-arrow { transform: translateX(6px); }
+.home-route .pref-exit:focus-visible { outline: 3px solid #111; outline-offset: 3px; }
+
+/* 和柄：街尾的道標＋手ぬぐい */
+.home-wa .pref-dohyo { display: flex; align-items: stretch; max-width: 760px; margin: 34px auto 0; color: inherit; text-decoration: none; }
+.home-wa .pref-dohyo .post { flex: none; writing-mode: vertical-rl; display: grid; place-items: center; width: 46px; padding: 14px 0; background: linear-gradient(90deg, var(--wood-2), var(--wood) 50%, var(--wood-2)); color: #f4ead2; font-family: var(--serif); font-size: 18px; font-weight: 700; letter-spacing: .35em; clip-path: polygon(50% 0, 100% 10px, 100% 100%, 0 100%, 0 10px); }
+.home-wa .pref-dohyo .pd-cloth { flex: 1; display: flex; align-items: center; gap: 18px; margin-left: 10px; padding: 16px 20px; background: var(--weave), var(--ai); color: #f4ead2; border-top: 4px solid var(--shu); box-shadow: 0 8px 18px rgba(0,0,0,.18); transform-origin: top center; transition: transform .3s; }
+.home-wa .pref-dohyo:hover .pd-cloth { transform: rotate(-.6deg); }
+.home-wa .pref-dohyo .pmini { padding: 6px; background: rgba(244,234,210,.1); outline: 1px dashed rgba(244,234,210,.45); outline-offset: 3px; }
+.home-wa .pref-dohyo .pmini i { opacity: .9; }
+.home-wa .pref-dohyo .t { display: grid; min-width: 0; }
+.home-wa .pref-dohyo .t b { font-family: var(--serif); font-size: 26px; letter-spacing: .2em; }
+.home-wa .pref-dohyo .t small { font-size: 14px; opacity: .85; }
+.home-wa .pref-dohyo:focus-visible { outline: 3px solid var(--shu); outline-offset: 4px; }
+
+/* 像素：通往新世界的水管（各縣頁的大標是 WORLD 01–47） */
+.home-pixel .pref-warp { display: flex; align-items: center; gap: 18px; margin-top: 22px; padding: 14px 18px; background: #0f1430; color: #f3f1ea; text-decoration: none; border: 4px solid var(--frame); box-shadow: 0 0 0 4px #000; }
+.home-pixel .pref-warp .pipe { flex: none; position: relative; width: 44px; height: 54px; background: linear-gradient(90deg, #1e6b2a 0 6px, #3fae4a 6px 14px, #7ddc8a 14px 18px, #3fae4a 18px 34px, #1e6b2a 34px); border: 3px solid #000; border-top: 0; margin-top: 12px; }
+.home-pixel .pref-warp .pipe::before { content: ''; position: absolute; left: -9px; right: -9px; top: -16px; height: 16px; background: linear-gradient(90deg, #1e6b2a 0 6px, #3fae4a 6px 16px, #7ddc8a 16px 20px, #3fae4a 20px 44px, #1e6b2a 44px); border: 3px solid #000; }
+.home-pixel .pref-warp .t { display: grid; flex: 1; min-width: 0; }
+.home-pixel .pref-warp .w2 { color: var(--gold); font-size: 13px; letter-spacing: .2em; }
+.home-pixel .pref-warp .t b { font-weight: 400; font-size: 24px; }
+.home-pixel .pref-warp .t small { font-size: 13px; opacity: .85; }
+.home-pixel .pref-warp .pmini { padding: 6px; background: #1d3f8a; outline: 2px solid #000; }
+.home-pixel .pref-warp .pmini i { border-radius: 0; }
+.home-pixel .pref-warp:hover .pipe { animation: warp-bob .5s steps(2) infinite; }
+@keyframes warp-bob { 50% { transform: translateY(-3px); } }
+.home-pixel .pref-warp:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+@media (prefers-reduced-motion: reduce) { .home-pixel .pref-warp:hover .pipe { animation: none; } .home-wa .pref-dohyo .pd-cloth { transition: none; } }
+
+@media (max-width: 640px) {
+  .home .pref-exit, .home .pref-warp, .home-wa .pref-dohyo .pd-cloth { flex-wrap: wrap; }
+  .home .pmini { grid-template-columns: repeat(15, 5px); grid-auto-rows: 5px; }
+  .home-route .pref-exit .ex-txt, .home-pixel .pref-warp .t { flex-basis: calc(100% - 100px); }
+  .home-route .pref-exit .ex-arrow { display: none; }
+}

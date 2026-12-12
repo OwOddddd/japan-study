@@ -88,6 +88,27 @@
   }
   // 現地索引入口，每種外觀放在 NOTE 前面
   var PLACES = '<p class="places-link"><a href="places/index.html">現地索引：依地點查學過的課 →</a></p>';
+  // 各縣篇入口：每種外觀各有一種形狀，裡面放 47 格的小方塊地圖（資料在 prefectures/assets/data.js）
+  function prefMini() {
+    var P = window.PREFS || [];
+    return '<span class="pmini" aria-hidden="true">' + P.map(function (p) {
+      return '<i class="r-' + p[4] + '" style="grid-column:' + (p[5] + 1) + ';grid-row:' + (p[6] + 1) + '"></i>';
+    }).join('') + '</span>';
+  }
+  var PREF_URL = 'prefectures/index.html';
+  var PREF = {
+    route: function () {
+      return '<a class="pref-exit" href="' + PREF_URL + '"><span class="ex-sign"><b>出口</b><small>EXIT</small></span>' +
+        '<span class="ex-txt"><b>各縣篇</b><small>出站，走進 47 都道府縣：一縣一頁，連回每條線學過的站</small></span>' + prefMini() + '<span class="ex-arrow" aria-hidden="true">→</span></a>';
+    },
+    wa: function () {
+      return '<a class="pref-dohyo" href="' + PREF_URL + '"><span class="post" aria-hidden="true">この先 諸國</span><span class="pd-cloth">' + prefMini() +
+        '<span class="t"><b>諸國めぐり</b><small>暖簾街的盡頭是 47 都道府縣。一縣一頁，看這家店的課在各地怎麼用上</small></span></span></a>';
+    },
+    pixel: function () {
+      return '<a class="pref-warp" href="' + PREF_URL + '"><span class="pipe" aria-hidden="true"></span><span class="t"><span class="w2">NEW WORLDS</span><b>各縣篇</b><small>47 個世界：一縣一個，每關連回地圖上學過的主題</small></span>' + prefMini() + '</a>';
+    }
+  };
   function warn() {
     return failed ? '<p class="note">讀不到各主題的課程清單，下面只列出預定的課。用檔案直接開啟首頁時會這樣，請從網站網址開啟：https://owoddddd.github.io/japan-study/</p>' : '';
   }
@@ -98,6 +119,7 @@
     return '<h1>日本學習</h1><p class="lede">為了去日本旅行時看得懂眼前的東西：歷史、地理、日文、宗教、建築、飲食、鐵道、祭典、社會、城與城下町，共十個主題。</p>' +
       '<h2>主題</h2><ul class="toc">' + data.map(function (t) {
         return '<li><a href="' + t.id + '/index.html">' + t.name + '</a><span class="small">' + t.desc + '</span></li>'; }).join('') + '</ul>' +
+      '<h2>各縣篇</h2><ul class="toc"><li><a href="' + PREF_URL + '">47 都道府縣</a><span class="small">一縣一頁：基本資料，以及課程裡提到這個縣的地方</span></li></ul>' +
       '<h2>睡前日本新聞</h2>' + newsList('news3') +
       PLACES + '<p class="small">' + NOTE + '</p>';
   };
@@ -131,6 +153,7 @@
       '<div class="board"><div class="bhead"><span>番線</span><span>種別</span><span>現在地</span><span>次の停車駅</span></div>' + rows + '</div>' +
       '<div class="ticker"><a class="tk-tag" href="news/index.html">告示</a><div class="run"><p>' + (tick || '每天三到五則日本新聞') + '</p></div></div>' +
       (window.HomeMap ? window.HomeMap.svg(data) : '') +
+      PREF.route() +
       PLACES + '<details class="booth"><summary><i>i</i>案內所</summary><p>每個主題是一條線，每一課是一站。每課最下方選「我學完了」，看板就會顯示你坐到哪一站；跳過沒學的站算「通過」，這條車就變成快速。下面的路線圖把滑鼠移到線上（手機點一下）會顯示站名。</p><p>' + NOTE + '</p></details>';
   };
   // 和柄：暖簾街。一個主題一家店，暖簾上的紋被中間的縫隙切成兩半；滑過會晃，點了往左右拉開，下方列出這家店的課
@@ -151,6 +174,7 @@
     return '<div class="sky"><div class="pole" aria-hidden="true"></div><div class="bignoren" role="img" aria-label="日本學習"><div>日</div><div>本</div><div>學習</div></div>' +
       '<p class="slogan">為了去日本旅行時，看得懂眼前的東西。</p></div>' +
       '<h1 class="vh">日本學習</h1><div class="street">' + shops + '</div><div class="wa-menu"></div>' +
+      PREF.wa() +
       '<div class="kb"><div class="kb-roof" aria-hidden="true"></div><div class="kb-board"><div class="kb-paper"><a class="kb-title" href="news/index.html">瓦版</a><span class="kb-sub">睡前日本新聞・每晚一期</span>' + kb +
       '<span class="kb-wave" aria-hidden="true"></span><span class="kb-seal" aria-hidden="true">讀</span></div></div><div class="kb-posts" aria-hidden="true"><i></i><i></i></div></div>' +
       PLACES + '<p class="small">' + NOTE + '</p>';
@@ -191,6 +215,7 @@
     var nw = news.length ? news.map(function (n) { return '<li><a href="' + n.href + '"><span>' + esc(n.date) + '</span>' + esc(n.title) + '</a></li>'; }).join('') : '<li>每天三到五則日本新聞</li>';
     return '<div class="band"><canvas class="band-c"></canvas><h1>日本學習</h1></div>' +
       '<div class="mapbox"><div class="mapin"><canvas class="map" width="320" height="176"></canvas>' + nodes + '</div></div>' +
+      PREF.pixel() +
       '<div class="side"><div class="win dialog"></div><div class="win pxnews"><h2><a href="news/index.html">今日情報</a></h2><ol>' + nw + '</ol></div></div>' +
       PLACES + '<p class="small">' + NOTE + '</p>';
   };

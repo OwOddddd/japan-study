@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="800" height="600">
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9aa8c4"/><stop offset="1" stop-color="#e6eaf2"/></linearGradient></defs>
+<rect width="800" height="600" fill="url(#g)"/>
+<path d="M0 432.0 L176.0 252.0 L304.0 360.0 L463.99999999999994 180.0 L640.0 372.0 L800 300.0 L800 600 L0 600 Z" fill="#4f5f80" opacity=".55"/>
+<path d="M0 510.0 Q240.0 444.0 440.00000000000006 504.0 T800 480.0 L800 600 L0 600 Z" fill="#4f5f80"/>
+<circle cx="640.0" cy="132.0" r="48.0" fill="#fff" opacity=".7"/>
+<text x="400.0" y="330.0" text-anchor="middle" font-family="sans-serif" font-size="45.0" fill="#fff" stroke="#0004" stroke-width="2" paint-order="stroke">測試圖片 4:3</text>
+</svg>

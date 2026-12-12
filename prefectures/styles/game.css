@@ -1,0 +1,169 @@
+/* 遊戲 3：關卡地圖
+   明亮的街機色。頁首是「WORLD 41」關卡標題畫面（像素雲、磚塊地面、頂部 HUD）；目次是一條蜿蜒的關卡路線，
+   每段是一關（STAGE 41-1…），粗黑框加實心陰影。 */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&family=Noto+Sans+TC:wght@400;500;700;900&display=swap');
+
+:root { --ink: #1c1c28; --muted: #5a5a70; --sky: #6fc3ff; --sky2: #b8e4ff; --cream: #fffaf0; --brick: #c8552e; --brick2: #8a3418; --grass: #4cc35a;
+  --y: #ffd23f; --p: #ff5c8a; --b: #3d7bff; --g: #3fbf6a; --o: #ff8c2e; --v: #9b6bff; }
+body { font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif; color: var(--ink); background: var(--cream); font-size: 17px; }
+h1, h2, h3, .pref-adj, .pref-toc, .pref-foot, .pl-name, .tile, .pref-crumbs { font-family: 'DotGothic16', monospace; font-weight: 400; }
+.pref-crumbs { font-size: 14px; padding: 8px 16px; position: relative; z-index: 1; }
+.pref-crumbs a { color: var(--ink); }
+
+/* ---------- 標題畫面 ---------- */
+.pref-hero { position: relative; background: linear-gradient(var(--sky), var(--sky2)); padding: 0 0 64px; overflow: hidden; display: grid; grid-template-columns: 1fr min(960px, 100%) 1fr; }
+.pref-hero > * { grid-column: 2; }
+.pref-hero::before { content: "SCORE 000000　　★ 0/8　　TIME ∞"; display: block; grid-column: 1 / -1; background: var(--ink); color: #fff; font: 11px/2.4 'Press Start 2P', monospace; text-align: center; letter-spacing: .1em; }
+.pref-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 48px;
+  background: linear-gradient(var(--grass) 0 10px, transparent 10px),
+              linear-gradient(90deg, var(--brick2) 2px, transparent 2px) 0 10px / 32px 19px,
+              linear-gradient(90deg, var(--brick2) 2px, transparent 2px) 16px 29px / 32px 19px,
+              linear-gradient(var(--brick2) 2px, var(--brick) 2px) 0 10px / 100% 19px; }
+.hero-main { position: relative; text-align: center; padding: 40px 16px 20px; }
+.hero-main::before, .hero-main::after { content: ""; position: absolute; width: 8px; height: 8px; background: transparent; top: 46px; image-rendering: pixelated;
+  box-shadow: 16px 0 #fff, 24px 0 #fff, 32px 0 #fff, 8px 8px #fff, 16px 8px #fff, 24px 8px #fff, 32px 8px #fff, 40px 8px #fff, 0 16px #fff, 8px 16px #fff, 16px 16px #fff, 24px 16px #fff, 32px 16px #fff, 40px 16px #fff, 48px 16px #fff; }
+.hero-main::before { left: 4%; transform: scale(1.4); }
+.hero-main::after { right: 8%; top: 110px; }
+.pref-code { margin: 0; font: 16px/1 'Press Start 2P', monospace; color: #fff; text-shadow: 3px 3px 0 var(--ink); letter-spacing: .1em; }
+.code-letter { font-size: 0; } .code-letter::before { content: "WORLD "; font-size: 16px; }
+.hero-region { margin: 12px 0 0; display: inline-block; background: var(--ink); color: var(--y); padding: 2px 12px; font-family: 'DotGothic16', monospace; font-size: 14px; }
+.pref-name { margin: 10px 0 6px; font-size: clamp(46px, 10vw, 92px); color: var(--y); letter-spacing: .06em;
+  text-shadow: 4px 0 var(--ink), -4px 0 var(--ink), 0 4px var(--ink), 0 -4px var(--ink), 4px 4px var(--ink), -4px 4px var(--ink), 4px -4px var(--ink), -4px -4px var(--ink), 8px 8px 0 var(--brick2); }
+.pref-kana { margin: 0; font-family: 'DotGothic16', monospace; color: var(--ink); font-size: 18px; letter-spacing: .3em; }
+.pref-roman { margin: 6px 0 0; font: 12px/1.6 'Press Start 2P', monospace; color: #fff; text-shadow: 2px 2px 0 var(--ink); text-transform: uppercase; }
+.pref-roman::after { content: " - PRESS START"; animation: blink 1s steps(2) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.hero-img { margin: 6px 16px 0; position: relative; z-index: 1; }
+.hero-img img { width: 100%; aspect-ratio: 16 / 6; object-fit: cover; border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); image-rendering: pixelated; }
+.pref-adj { position: relative; z-index: 1; display: flex; justify-content: space-between; margin: 20px 16px 0; }
+.pref-adj a { display: flex; flex-direction: column; background: #fff; border: 4px solid var(--ink); box-shadow: 4px 4px 0 var(--ink); padding: 4px 12px; }
+.pref-adj a:hover { transform: translate(2px, 2px); box-shadow: 2px 2px 0 var(--ink); }
+.pref-adj small { font: 9px/1.8 'Press Start 2P', monospace; }
+.pref-adj .prev small::before { content: "◀ "; } .pref-adj .next { text-align: right; } .pref-adj .next small::after { content: " ▶"; }
+
+/* ---------- 關卡 ---------- */
+.pref-main { max-width: 960px; margin: 0 auto; padding: 30px 16px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.pref-main > * { grid-column: 1 / -1; }
+.pref-main h2 { margin: 0 0 12px; font-size: 24px; }
+.pref-facts, .pref-intro, .topic, .pref-spots, .pref-main > details { border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff; padding: 18px 20px; border-radius: 4px; }
+.pref-facts { grid-column: 1; }
+.pref-intro { grid-column: 2; background: #fff6cc; }
+.pref-facts dl { margin: 0 0 12px; }
+.pref-facts dl div { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; border-bottom: 2px solid #eee; }
+.pref-facts dt { font-weight: 700; font-size: 14px; }
+.pref-facts dd { margin: 0; }
+.tile { color: #fff; border-radius: 2px; box-shadow: inset -2px -2px 0 #0003; }
+.tile[data-region="hokkaido"] { background: var(--b); } .tile[data-region="tohoku"] { background: var(--g); } .tile[data-region="kanto"] { background: var(--o); }
+.tile[data-region="chubu"] { background: var(--v); } .tile[data-region="kinki"] { background: var(--p); } .tile[data-region="chugoku"] { background: #2fb5b5; }
+.tile[data-region="shikoku"] { background: #8bc43f; } .tile[data-region="kyushu"] { background: var(--brick); }
+.tilemap:not(.big) .tile { opacity: .35; }
+.tilemap:not(.big) .tile.here { opacity: 1; background: var(--y); box-shadow: 0 0 0 2px var(--ink); z-index: 1; transform: scale(1.4); }
+.tilemap.big .tile { box-shadow: inset -3px -3px 0 #0003, inset 3px 3px 0 #fff4; text-shadow: 1px 1px 0 #0006; }
+.tilemap.big .tile:hover { background: var(--y); color: var(--ink); transform: translateY(-4px); text-shadow: none; }
+
+.points { margin: 0; padding: 0; list-style: none; }
+.points li { padding: 0 0 10px 30px; position: relative; font-size: 15px; }
+.points li::before { content: "★"; position: absolute; left: 0; top: -2px; color: var(--o); font-size: 20px; }
+.points b { display: block; font-size: 16px; }
+
+/* 關卡路線 */
+.pref-toc h2 { text-align: center; }
+.pref-toc ol { list-style: none; margin: 0; padding: 10px 0; display: grid; grid-template-columns: repeat(8, 1fr); counter-reset: st; position: relative; }
+.pref-toc ol::before { content: ""; position: absolute; left: 6%; right: 6%; top: 50%; border-top: 6px dotted var(--ink); }
+.pref-toc li { counter-increment: st; position: relative; display: grid; justify-items: center; }
+.pref-toc li:nth-child(odd) { transform: translateY(-20px); } .pref-toc li:nth-child(even) { transform: translateY(20px); }
+.pref-toc a { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 14px; }
+.pref-toc .t-mark { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 50%; border: 4px solid var(--ink); box-shadow: 0 5px 0 var(--ink); font-size: 20px; background: var(--y); }
+.pref-toc li:nth-child(2) .t-mark { background: var(--g); } .pref-toc li:nth-child(3) .t-mark { background: var(--v); color: #fff; } .pref-toc li:nth-child(4) .t-mark { background: var(--p); color: #fff; }
+.pref-toc li:nth-child(5) .t-mark { background: var(--o); } .pref-toc li:nth-child(6) .t-mark { background: var(--b); color: #fff; } .pref-toc li:nth-child(7) .t-mark { background: #2fb5b5; } .pref-toc li:nth-child(8) .t-mark { background: var(--brick); color: #fff; }
+.pref-toc a::after { content: counter(st); order: -1; font: 9px/1 'Press Start 2P', monospace; background: var(--ink); color: #fff; padding: 3px 5px; }
+.pref-toc a:hover .t-mark { transform: translateY(-5px); box-shadow: 0 10px 0 var(--ink); }
+
+.pref-main { counter-reset: stage; }
+.topic { counter-increment: stage; position: relative; padding-top: 26px; }
+.topic::before { content: "STAGE " counter(stage); position: absolute; top: -14px; left: 16px; font: 11px/1 'Press Start 2P', monospace; background: var(--ink); color: #fff; padding: 6px 10px; }
+.topic h2 { display: flex; align-items: center; gap: 12px; }
+.topic h2 .t-mark { width: 44px; height: 44px; display: grid; place-items: center; border: 4px solid var(--ink); background: var(--tc, var(--y)); font-size: 20px; border-radius: 4px; }
+#history { --tc: var(--y); } #geography { --tc: var(--g); } #religion { --tc: #c9b3ff; } #festivals { --tc: #ff9cb8; }
+#food { --tc: var(--o); } #castles { --tc: #9cc0ff; } #railways { --tc: #7fe0e0; } #japanese { --tc: #ffb08a; }
+.topic { border-top-width: 10px; border-top-color: var(--tc); }
+.topic-img { margin: 0 0 12px; }
+.topic-img img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 4px solid var(--ink); }
+.topic-img figcaption { font-size: 13px; color: var(--muted); }
+#geography, #religion, #castles, #railways { grid-column: span 1; }
+#geography .topic-img img { aspect-ratio: 3 / 2; }
+.topic p { margin: 0 0 12px; line-height: 1.85; }
+.see { margin: 0 !important; font-size: 14px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.see a { background: var(--tc); border: 3px solid var(--ink); padding: 0 10px; font-weight: 700; text-decoration: none; }
+.see::before { content: "WARP ▶"; font: 9px/1 'Press Start 2P', monospace; }
+.see { font-size: 0; } .see a { font-size: 14px; }
+
+.pref-spots { background: #e3f7ff; }
+.pref-spots h2::before { content: "BONUS "; font: 12px/1 'Press Start 2P', monospace; color: var(--p); }
+.spots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.spots li { background: #fff; border: 4px solid var(--ink); position: relative; }
+.spots li::before { content: "●"; position: absolute; top: -12px; right: -10px; width: 26px; height: 26px; border-radius: 50%; background: var(--y); border: 3px solid var(--ink); color: var(--o); font-size: 12px; display: grid; place-items: center; z-index: 1; }
+.spots img { aspect-ratio: 4 / 3; object-fit: cover; width: 100%; border-bottom: 4px solid var(--ink); }
+.spots h3 { margin: 6px 8px 0; font-size: 16px; }
+.spots p { margin: 0 8px 8px; font-size: 13px; color: var(--muted); line-height: 1.5; }
+.sources { font-size: 14px; color: var(--muted); }
+
+.pref-foot { background: var(--ink); color: #fff; display: flex; justify-content: space-between; gap: 10px; padding: 16px max(16px, calc((100% - 960px) / 2 + 16px)); }
+
+/* 一覽頁 */
+.pref-index .pref-roman::after { content: " - SELECT WORLD"; }
+.pref-index .code-letter::before { content: "ALL "; }
+.pref-index .pref-intro { grid-column: 1 / -1; }
+.pref-index .pref-intro p { margin: 0; }
+.pref-map { border: 4px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #e3f7ff; padding: 18px; }
+.region-block { grid-column: span 1; }
+.region-block::before { content: "WORLD " counter(stage); }
+.pref-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; }
+.pref-list a { display: flex; align-items: center; gap: 8px; border: 3px solid var(--ink); padding: 4px 8px; background: #fff; }
+.pl-num { font: 9px/1 'Press Start 2P', monospace; background: var(--ink); color: #fff; padding: 3px 4px; }
+.pl-kana { display: none; }
+.pref-list a:hover { background: var(--y); }
+
+/* ---------- 細化（12/12） ---------- */
+body { background-color: var(--cream); background-image: linear-gradient(#0000000a 1px, transparent 1px), linear-gradient(90deg, #0000000a 1px, transparent 1px); background-size: 32px 32px; }
+/* 問號磚塊：段號與頁首空中 */
+.topic h2 .t-mark, .pref-adj::before { background: var(--y); border: 4px solid var(--ink); border-radius: 4px; color: var(--brick2); position: relative;
+  box-shadow: inset -4px -4px 0 #d99a1a, inset 4px 4px 0 #fff3b0; }
+.topic h2 .t-mark::before { content: ""; position: absolute; inset: 3px; background:
+  radial-gradient(circle, var(--ink) 1.6px, transparent 2px) 0 0 / 100% 100% no-repeat; pointer-events: none;
+  -webkit-mask: radial-gradient(circle at 3px 3px, #000 2px, transparent 2.5px), radial-gradient(circle at calc(100% - 3px) 3px, #000 2px, transparent 2.5px),
+                radial-gradient(circle at 3px calc(100% - 3px), #000 2px, transparent 2.5px), radial-gradient(circle at calc(100% - 3px) calc(100% - 3px), #000 2px, transparent 2.5px); }
+.pref-hero > .pref-adj { position: static; }
+.pref-adj a { position: relative; z-index: 1; }
+.pref-adj::before { content: "?"; position: absolute; left: 74%; top: 150px; width: 48px; height: 48px; margin-left: -24px; display: grid; place-items: center;
+  font: 22px/1 'Press Start 2P', monospace; animation: bump 2.4s steps(1) infinite; }
+@keyframes bump { 0%, 90% { transform: none; } 92% { transform: translateY(-8px); } }
+.pref-adj::after { content: ""; position: absolute; left: 32%; bottom: 48px; width: 56px; height: 42px; z-index: 2;
+  background: linear-gradient(90deg, #1f7a2e 0 6px, #3fbf4a 6px 40px, #8be08f 40px 46px, #1f7a2e 46px) 4px 12px / 48px 30px no-repeat,
+              linear-gradient(90deg, #1f7a2e 0 6px, #3fbf4a 6px 46px, #8be08f 46px 52px, #1f7a2e 52px) 0 0 / 56px 14px no-repeat;
+  outline: 0; }
+@media (prefers-reduced-motion: reduce) { .pref-adj::before { animation: none; } }
+/* 關卡完成的星星 */
+.topic h2::after { content: "☆☆☆"; margin-left: auto; color: var(--o); letter-spacing: 2px; font-size: 18px; }
+.topic:hover h2::after { content: "★★★"; }
+.pref-main > .pref-facts h2::before { content: "STATUS "; font: 11px/1 'Press Start 2P', monospace; color: var(--b); }
+.pref-intro h2::before { content: "HINT "; font: 11px/1 'Press Start 2P', monospace; color: var(--p); }
+.pref-foot::before { content: "CONTINUE?"; font: 11px/2 'Press Start 2P', monospace; color: var(--y); }
+.pref-foot { align-items: center; flex-wrap: wrap; }
+.pref-foot a:hover { color: var(--y); }
+a:focus-visible { outline: 4px solid var(--b); outline-offset: 2px; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .pref-main { grid-template-columns: 1fr; }
+  .pref-main > * { grid-column: 1 !important; }
+  .pref-toc ol { grid-template-columns: repeat(4, 1fr); row-gap: 46px; }
+  .pref-toc ol::before { display: none; }
+  .pref-toc li:nth-child(n) { transform: none; }
+  .spots { grid-template-columns: 1fr 1fr; }
+  .hero-img img { aspect-ratio: 16 / 9; }
+  .pref-adj::before { left: auto; right: 5%; top: 92px; width: 36px; height: 36px; margin: 0; font-size: 15px; }
+}
+
+/* 頁首照片說明：像素字的小標籤 */
+.hero-img figcaption { top: 12px; right: 12px; font-family: 'DotGothic16', monospace; border-radius: 0; background: var(--ink); }
